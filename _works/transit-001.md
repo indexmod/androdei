@@ -2,16 +2,14 @@
 id: transit-001
 position: 11
 series: transit
-title: Transit No. 01
+title: Транзит 001
 year: 2026
-lang: en
-artist: ANDR-O-DEI
-series_credit: From the Transit series
-materials: Digital print, mixed media
-size: 60 × 80 cm
-edition: First copy (No. 1)
+series_credit: Из серии «Транзит»
+materials: Цифровая печать, смешанная техника
+size: 60 × 80 см
+edition: Первый экземпляр (№ 1)
 image: transit-001
-image_alt: Six gray circular forms with small black apertures on a dark ground, arranged in two columns.
-og_title: Transit No. 01 — ANDR-O-DEI
-og_description: "Transit No. 01, 2026. Digital print, mixed media, 60 × 80 cm. First copy (No. 1)."
+image_alt: Шесть серых кругов с небольшими чёрными отверстиями на тёмном фоне, расположенных в два столбца.
+og_title: Транзит 001 — Андр-о-Дей
+og_description: "Транзит 001, 2026. Цифровая печать, смешанная техника, 60 × 80 см. Первый экземпляр (№ 1)."
 ---
