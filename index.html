@@ -35,41 +35,29 @@ layout: none
     </div>
   </section>
 
-  <header class="site-header" id="collection-heading">
-    <div class="site-title"></div>
-    <div class="site-count">{{ site.works | size }}</div>
+  <header class="site-header">
+    <nav class="series-nav" aria-label="Серии работ">
+      {% for series in site.data.series %}
+        <a href="#series-{{ series.id }}">{{ series.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="site-count" aria-label="Всего работ: {{ site.works | size }}">{{ site.works | size }}</div>
   </header>
 
-  <main class="collection" id="collection" aria-labelledby="collection-heading">
-    <div class="list">
-      {% assign ordered_works = site.works | sort: "position" %}
-      {% for work in ordered_works %}
-        <article class="item{% if work.card_layout == 'landscape' %} item--wide{% endif %}">
-          <figure class="image">
-            <a class="image-link{% unless work.image %} image-link--placeholder{% endunless %}" href="{{ work.url | relative_url }}" aria-label="Открыть объект «{{ work.title }}»">
-              {% if work.image %}
-                <img
-                  src="{{ '/images/' | append: work.image | append: '.webp' | relative_url }}?v={{ site.time | date: '%s' }}"
-                  alt="{{ work.title }}{% if work.year %}, {{ work.year }}{% endif %}"
-                  {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                  decoding="async">
-              {% else %}
-                <span class="image-placeholder" aria-hidden="true">{{ work.title }}</span>
-              {% endif %}
-            </a>
-          </figure>
-
-          <div class="text">
-            <div class="text-inner">
-              <h2 class="title">{{ work.title }}</h2>
-              {% if work.year %}<div class="meta">{{ work.year }}</div>{% endif %}
-              {% if work.size %}<div class="meta">{{ work.size }}</div>{% endif %}
-              {% if work.materials %}<div class="meta">{{ work.materials }}</div>{% endif %}
-            </div>
+  <main class="collection" id="collection" aria-label="Артефакты">
+    {% for series in site.data.series %}
+      {% assign works = site.works | where: 'series', series.id | sort: 'position' %}
+      {% if works.size > 0 %}
+        <section class="work-series" id="series-{{ series.id }}" aria-labelledby="heading-{{ series.id }}">
+          <h2 class="series-heading" id="heading-{{ series.id }}">{{ series.title }}</h2>
+          <div class="list">
+            {% for work in works %}
+              {% include work-card.html work=work %}
+            {% endfor %}
           </div>
-        </article>
-      {% endfor %}
-    </div>
+        </section>
+      {% endif %}
+    {% endfor %}
 
     <footer class="footer">
       <div class="footer-item">

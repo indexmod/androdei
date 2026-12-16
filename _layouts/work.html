@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="{{ page.lang | default: 'ru' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,7 +27,7 @@
 
   <meta property="og:type" content="{{ page.og_type | default: 'article' }}">
   <meta property="og:site_name" content="Андр-о-Дей">
-  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}ru_RU{% endif %}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -53,37 +53,46 @@
 
 <body class="work-page work-page--{{ art_direction }}" data-art-direction="{{ art_direction }}">
   <main class="work-shell">
-    <a class="work-back" href="{{ '/' | relative_url }}">← Все работы</a>
+    <a class="work-back" href="{{ '/' | relative_url }}">{% if page.lang == 'en' %}← All works{% else %}← Все работы{% endif %}</a>
 
     <article class="work-record">
-      {% if page.image %}
+      {% if page.status == 'in-progress' %}
+        <div class="image-placeholder image-placeholder--in-progress">В доработке</div>
+      {% elsif page.image %}
         <figure class="work-visual">
-          <img src="{{ '/images/' | append: page.image | append: '.webp' | relative_url }}" alt="{{ page.title }}{% if page.year %}, {{ page.year }}{% endif %}">
+          <img src="{{ '/images/' | append: page.image | append: '.webp' | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
         </figure>
       {% endif %}
 
       <header class="work-header">
-        <p class="work-kicker">Объект</p>
+        <p class="work-kicker">{{ page.artist | default: 'Объект' }}</p>
         <h1 class="work-title">{{ page.title }}</h1>
+        {% if page.series_credit %}<p>{{ page.series_credit }}</p>{% endif %}
       </header>
 
       <dl class="work-meta">
         {% if page.year %}
           <div class="work-meta-item">
-            <dt>Год</dt>
+            <dt>{% if page.lang == 'en' %}Year{% else %}Год{% endif %}</dt>
             <dd>{{ page.year }}</dd>
           </div>
         {% endif %}
         {% if page.materials %}
           <div class="work-meta-item">
-            <dt>Техника</dt>
+            <dt>{% if page.lang == 'en' %}Medium{% else %}Техника{% endif %}</dt>
             <dd>{{ page.materials }}</dd>
           </div>
         {% endif %}
         {% if page.size %}
           <div class="work-meta-item">
-            <dt>Размер</dt>
+            <dt>{% if page.lang == 'en' %}Size{% else %}Размер{% endif %}</dt>
             <dd>{{ page.size }}</dd>
+          </div>
+        {% endif %}
+        {% if page.edition %}
+          <div class="work-meta-item">
+            <dt>{% if page.lang == 'en' %}Edition{% else %}Экземпляр{% endif %}</dt>
+            <dd>{{ page.edition }}</dd>
           </div>
         {% endif %}
       </dl>
